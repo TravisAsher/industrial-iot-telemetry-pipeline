@@ -2,6 +2,24 @@
 
 An end-to-end data engineering case study demonstrating high-performance text parsing, schema normalization, and windowed analytics executed in parallel across both **Pandas (Eager)** and **Polars (Lazy)** processing engines.
 
+## Repository Structure
+
+The tracking repository is structured across dedicated functional layers:
+
+* **`Project_Specification.html`:** Interactive web render of the project specification and architecture briefing.
+  * [Open Live Project Specification (HTML)](https://travisasher.github.io/industrial-iot-telemetry-pipeline/Project_Specification.html)
+* **`Project_Specification.pdf`:** Rendered requirements brief optimized for offline evaluation and presentation.
+  * [Download Printable Version (PDF)](./Project_Specification.pdf)
+* **`Project_Specification.Rmd`:** Cleaned, synchronized project specification briefing written in RMarkdown.
+  * [View RMarkdown Source (`.Rmd`)](./Project_Specification.Rmd)
+* **`Industrial_IoT_Telemetry_Pipeline.py`:** Production pipeline featuring optimized, single-method execution chains utilizing **Pandas** DataFrame and **Polars** LazyFrame.
+  * [View Production Pipeline (`.py`)](./Industrial_IoT_Telemetry_Pipeline.py)
+* **`Industrial_IoT_Telemetry_Pipeline - Annotated Build Walkthrough.py`:** Annotated Python build script documenting my step-by-step thought process across all five tasks.
+  * [View Annotated Walkthrough (`.py`)](./Industrial%20IoT%20Telemetry%20Pipeline%20-%20Annotated%20Build%20Walkthrough.py)
+* **`matrix_transformations_and_regex_study.py`:** Exploratory study covering dictionary transpositions (`zip(*dt_val)`), regular expressions, and edge cases.
+  * [View Study Script (`.py`)](./matrix_transformations_and_regex_study.py)
+
+
 ## System Architecture and Core Engineering Phases
 This pipeline ingests raw, malformed industrial sensor logs containing inconsistent tracking keys, unstructured string attributes, and missing data anomalies. The workflow is split into five distinct production phases executed under strict single-chain formatting constraints:
 
@@ -38,26 +56,11 @@ This pipeline ingests raw, malformed industrial sensor logs containing inconsist
     hoisting filters and pushing down projection rules directly into the underlying file scan.
 
 
-## Repository Structure
-
-The tracking repository is structured across dedicated functional layers:
-
-* `Industrial_IoT_Telemetry_Pipeline - Annotated Build Walkthrough.py` - The raw Python document for this project. Includes my thought-process on tasks through comments
-* `Industrial_IoT_Telemetry_Pipeline.py` - Production pipeline featuring optimized, single-method
-  execution chains utilizing **Pandas** DataFrame and **Polars** LazyFrame
-* `Project_Specification.Rmd`: Cleaned, synchronized project specification briefing written in RMarkdown.
-* `Project_Specification.pdf` - Rendered requirements brief optimized for evaluation and presentation
-* `matrix_transformations_and_regex_study.py` - Details my investigations in various topics over the course of this project, including the `zip()` function, regular expressions, and more <br>
-  > <sub> NOTE: This is a work in progress
-* `.gitignore` - Explicitly handles global Python cache layers and blocks raw CSV data dumps.
-
-
 ## Key Technical Solutions Included
 
 * **Matrix Transpositions**: Implemented high-performance dictionary value vertical pivoting by
   applying unpacking operators directly onto the native Python zip utility via `zip(*dt_val)`.
-* **Regular Expressions**: Purpose of this document was to understand regular expressions further.
-  Work in progress
+* **Regular Expressions**: Engineered negated character classes (`[^,|]+`) and non-capturing alternation groups to isolate status codes, coordinates, and voltage metrics from malformed telemetry strings.
   
 
 
@@ -79,7 +82,7 @@ lf_pl_raw.rename({c: c.strip().lower() for c in lf_pl_raw.collect_schema().names
 lf_pl_raw.rename(lambda c: c.strip().lower())
 ```
 
-### Compiler Compilation Analysis
+### Query Plan Compilation Analysis
 
 The Polars Query Planner generated **100% identical physical execution graphs** for both
 implementations, demonstrating highly resilient internal query graph assembly:
