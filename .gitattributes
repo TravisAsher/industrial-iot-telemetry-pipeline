@@ -1,5 +1,4 @@
-Project_Specification.html linguist-vendored
-*.html linguist-vendored
-*.Rmd linguist-vendored
-
 *.html -linguist-detectable
+**/*.html -linguist-detectable
+*.Rmd -linguist-detectable
+**/*.Rmd -linguist-detectable
